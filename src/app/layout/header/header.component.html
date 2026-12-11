@@ -1,1 +1,22 @@
-<p>header works!</p>
+<header class="site-header a-head">
+  <a class="company" routerLink="/home" aria-label="company home">
+    <img src="/SVG/<>.svg" alt="" aria-hidden="true">
+    <span>company</span>
+  </a>
+
+  <button type="button" class="menu-toggle" aria-label="Toggle navigation menu" aria-controls="site-nav" [attr.aria-expanded]="menuOpen" (click)="toggleMenu()">
+    <span aria-hidden="true"></span>
+  </button>
+
+  <div class="menu" [class.open]="menuOpen">
+    <nav id="site-nav" aria-label="Main navigation">
+      <a class="a-link" routerLink="/home" (click)="closeMenu()">Home</a>
+      <a class="a-link" routerLink="/services" (click)="closeMenu()">Services</a>
+      <a class="a-link" routerLink="/aboutus" (click)="closeMenu()">About us</a>
+      <a class="a-link" routerLink="/developers" (click)="closeMenu()">Developers</a>
+      <a class="a-link" routerLink="/contact" (click)="closeMenu()">Contact</a>
+    </nav>
+
+    <button type="button" class="header-btn" routerLink="/contact" (click)="closeMenu()">Get in touch</button>
+  </div>
+</header>
