@@ -8,7 +8,9 @@
     "cta": "Get in touch",
     "navLabel": "Main navigation",
     "toggleMenu": "Toggle navigation menu",
-    "switchLanguage": "ქართულზე გადართვა"
+    "switchLanguage": "ქართულზე გადართვა",
+    "lightTheme": "Switch to light theme",
+"darkTheme": "Switch to dark theme"
   },
   "contact": {
     "title": "Tell us about your idea",

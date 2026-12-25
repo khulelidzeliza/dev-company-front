@@ -5,6 +5,7 @@ import { map, tap, withLatestFrom } from 'rxjs';
 import { LanguageService } from '../../core/services/language.service';
 import { LanguageActions } from './language.actions';
 import { languageFeature } from './language.reducer';
+import { TextDecodeService } from '../../core/services/text-decode.service';
 
 export const loadLanguage = createEffect(
   (actions$ = inject(Actions), languageService = inject(LanguageService)) =>
@@ -15,12 +16,21 @@ export const loadLanguage = createEffect(
   { functional: true },
 );
 
+
 export const applyLanguage = createEffect(
-  (actions$ = inject(Actions), store = inject(Store), languageService = inject(LanguageService)) =>
+  (
+    actions$ = inject(Actions),
+    store = inject(Store),
+    languageService = inject(LanguageService),
+    textDecode = inject(TextDecodeService),
+  ) =>
     actions$.pipe(
       ofType(LanguageActions.set, LanguageActions.toggle),
       withLatestFrom(store.select(languageFeature.selectLanguage)),
-      tap(([, language]) => languageService.apply(language)),
+      tap(([action, language]) => {
+        const apply = () => languageService.apply(language);
+        action.type === LanguageActions.toggle.type ? textDecode.run(apply) : apply();
+      }),
     ),
   { functional: true, dispatch: false },
 );

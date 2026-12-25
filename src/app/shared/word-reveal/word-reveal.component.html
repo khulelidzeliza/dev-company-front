@@ -1,0 +1,9 @@
+<span class="sr-only">{{ text() }}</span>
+<span aria-hidden="true">
+  @for (word of words(); track $index) {
+    <span class="mask">
+      <span class="word" [class.word--in]="!revealed()" [style.animation-delay.ms]="$index * 80"
+        (animationend)="$last && revealed.set(true)">{{ word }}</span>
+    </span>
+  }
+</span>

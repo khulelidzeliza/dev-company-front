@@ -1,4 +1,5 @@
 {
+  
   "header": {
     "home": "მთავარი",
     "services": "სერვისები",
@@ -8,7 +9,9 @@
     "cta": "დაგვიკავშირდით",
     "navLabel": "მთავარი ნავიგაცია",
     "toggleMenu": "მენიუს გახსნა ან დახურვა",
-    "switchLanguage": "Switch to English"
+    "switchLanguage": "Switch to English",
+    "lightTheme": "ღია თემის ჩართვა",
+"darkTheme": "მუქი თემის ჩართვა"
   },
   "contact": {
     "title": "მოგვიყევით თქვენს იდეაზე",

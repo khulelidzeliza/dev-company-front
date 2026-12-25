@@ -1,0 +1,25 @@
+// გვერდიდან გვერდზე გადასვლა: header ადგილზე რჩება, იცვლება მხოლოდ შიგთავსი
+.site-header { view-transition-name: site-header; }
+main { display: block; view-transition-name: page; }
+
+::view-transition-group(page) { animation: none; }
+::view-transition-old(page) { animation: page-out .3s cubic-bezier(.4, 0, 1, 1) both; }
+::view-transition-new(page) { animation: page-in .5s .25s cubic-bezier(.2, .8, .2, 1) both; }
+
+@keyframes page-out {
+  to { opacity: 0; transform: translateY(-32px); }
+}
+@keyframes page-in {
+  from { opacity: 0; }
+}
+
+// თემის შეცვლა რბილად
+body, .site-header, .section, .card:not(.a-card) {
+  transition: background-color .35s ease, border-color .35s ease, color .35s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(page),
+  ::view-transition-new(page) { animation: none; }
+  body, .site-header, .section, .card:not(.a-card) { transition: none; }
+}
