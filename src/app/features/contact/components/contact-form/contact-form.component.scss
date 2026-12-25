@@ -1,0 +1,37 @@
+.form,
+.thanks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  padding: clamp(24px, 3vw, 40px);
+
+  .btn { align-self: flex-start; }
+}
+
+.thanks { gap: var(--space-md); }
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-lg);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+
+  label {
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-medium);
+  }
+}
+
+.input[aria-invalid='true'] { border-color: var(--color-danger); }
+
+.error {
+  font-size: var(--fs-sm);
+  color: var(--color-danger);
+
+  &:empty { display: none; }
+}

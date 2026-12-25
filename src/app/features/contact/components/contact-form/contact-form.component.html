@@ -1,1 +1,55 @@
-<p>contact-form works!</p>
+@if (status() === 'sent') {
+      <div class="card thanks a-pop" role="status">
+    <span class="icon-box">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 12.5l4.5 4.5L19 7.5" />
+      </svg>
+    </span>
+    <h2>მადლობა, მივიღეთ</h2>
+    <p class="text-muted">წერილს დეველოპერი წაიკითხავს და ელფოსტაზე გიპასუხებთ.</p>
+    <button type="button" class="btn btn--ghost a-btn" (click)="writeAgain()">ახალი წერილი</button>
+  </div>
+} @else {
+  <form class="card form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="row">
+      <div class="field">
+        <label for="name">სახელი</label>
+        <input class="input a-input" id="name" type="text" autocomplete="name" placeholder="თქვენი სახელი"
+          formControlName="name" aria-describedby="name-error" [attr.aria-invalid]="hasError('name')">
+        <p class="error" id="name-error">{{ hasError('name') ? 'დაწერეთ სახელი' : '' }}</p>
+      </div>
+
+      <div class="field">
+        <label for="email">ელფოსტა</label>
+        <input class="input a-input" id="email" type="email" autocomplete="email" placeholder="name@mail.com"
+          formControlName="email" aria-describedby="email-error" [attr.aria-invalid]="hasError('email')">
+        <p class="error" id="email-error">{{ hasError('email') ? 'დაწერეთ სწორი ელფოსტა' : '' }}</p>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="service">რა გჭირდებათ?</label>
+      <select class="input a-input" id="service" formControlName="service">
+        @for (service of services; track service) {
+          <option [value]="service">{{ service }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="message">მოგვიყევით იდეაზე</label>
+      <textarea class="input a-input" id="message" rows="6" placeholder="რას აკეთებთ და რა უნდა შეიცვალოს?"
+        formControlName="message" aria-describedby="message-error" [attr.aria-invalid]="hasError('message')"></textarea>
+      <p class="error" id="message-error">{{ hasError('message') ? 'ორი წინადადებაც საკმარისია' : '' }}</p>
+    </div>
+
+    @if (status() === 'failed') {
+      <p class="error" role="alert">წერილი ვერ გაიგზავნა. სცადეთ თავიდან.</p>
+    }
+
+    <button type="submit" class="btn btn--primary a-btn" [disabled]="status() === 'sending'">
+      {{ status() === 'sending' ? 'იგზავნება…' : 'გაგზავნა' }}
+    </button>
+  </form>
+}

@@ -1,1 +1,14 @@
-<p>contact-info works!</p>
+<dl class="info">
+  @for (item of items; track item.label) {
+    <div class="info-item">
+      <dt>{{ item.label }}</dt>
+      <dd>{{ item.value }}</dd>
+    </div>
+  }
+</dl>
+
+<div class="links">
+  @for (link of links; track link.label) {
+    <a class="a-link" [href]="link.url" target="_blank" rel="noopener">{{ link.label }}</a>
+  }
+</div>

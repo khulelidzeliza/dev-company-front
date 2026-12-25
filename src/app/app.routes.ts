@@ -11,7 +11,6 @@ export const routes: Routes = [
   { path: 'home', component: HomePageComponent },
   { path: 'services', component: ServicesGridComponent },
   { path: 'aboutus', component: AboutPageComponent },
-  { path: 'developers', component: DevelopersPageComponent },
   { path: 'developer', component: DeveloperPageComponent },
   { path: 'contact', component: ContactPageComponent },
 ];

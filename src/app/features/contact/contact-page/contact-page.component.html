@@ -1,1 +1,28 @@
-<p>contact-page works!</p>
+<section class="intro">
+  <div class="container a-hero">
+    <h1>მოგვიყევით თქვენს იდეაზე</h1>
+    <p class="lead">ტექნიკური ტერმინები საჭირო არ არის. დაწერეთ ისე, როგორც მეგობარს აუხსნიდით.</p>
+  </div>
+</section>
+
+<section class="section section--flush-top">
+  <div class="container layout">
+    <app-contact-form />
+    <app-contact-info />
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="container">
+    <h2>რა მოხდება წერილის შემდეგ</h2>
+    <ol class="steps a-stagger">
+      @for (step of steps; track step.title) {
+        <li class="step a-reveal">
+          <span class="step-number mono">0{{ $index + 1 }}</span>
+          <h3>{{ step.title }}</h3>
+          <p class="text-muted">{{ step.text }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
