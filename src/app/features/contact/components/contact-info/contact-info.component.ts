@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
+import { COMPANY_INFO } from '../../../../core/company/company-info';
 
 @Component({
   selector: 'app-contact-info',
@@ -8,11 +9,7 @@ import { TranslatePipe } from '@ngx-translate/core';
   styleUrl: './contact-info.component.scss'
 })
 export class ContactInfoComponent {
-  readonly email = '[ელფოსტა]';
-  readonly phone = '[ტელეფონი]';
-
-  readonly links = [
-    { label: 'GitHub', url: 'https://github.com' },
-    { label: 'LinkedIn', url: 'https://www.linkedin.com' },
-  ];
+  readonly email = COMPANY_INFO.email;
+  readonly phone = COMPANY_INFO.phone;
+  readonly links = COMPANY_INFO.links;
 }

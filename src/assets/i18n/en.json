@@ -10,15 +10,20 @@
     "toggleMenu": "Toggle navigation menu",
     "switchLanguage": "ქართულზე გადართვა",
     "lightTheme": "Switch to light theme",
-"darkTheme": "Switch to dark theme"
+    "darkTheme": "Switch to dark theme"
   },
-    "home": {
+  "home": {
     "hero": {
       "title": "We write the code your business runs on",
       "mark": "code",
       "lead": "We build websites, apps and APIs, from the first idea to launch and beyond.",
       "cta": "Start a project"
     }
+  },
+  "footer": {
+    "about": "A team of developers. We build websites, apps and APIs.",
+    "company": "Company",
+    "contact": "Contact"
   },
   "contact": {
     "title": "Tell us about your idea",
@@ -59,9 +64,18 @@
     },
     "steps": {
       "title": "What happens next",
-      "read": { "title": "We read it", "text": "A developer reads your message and sends you questions." },
-      "meet": { "title": "We meet", "text": "Online or at the office, we work out what you need." },
-      "plan": { "title": "You get a plan", "text": "Stages, timeline and price, all in writing." }
+      "read": {
+        "title": "We read it",
+        "text": "A developer reads your message and sends you questions."
+      },
+      "meet": {
+        "title": "We meet",
+        "text": "Online or at the office, we work out what you need."
+      },
+      "plan": {
+        "title": "You get a plan",
+        "text": "Stages, timeline and price, all in writing."
+      }
     }
   }
 }

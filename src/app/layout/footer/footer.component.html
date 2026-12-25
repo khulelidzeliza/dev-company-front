@@ -1,1 +1,36 @@
-<p>footer works!</p>
+<footer>
+  <div class="container">
+    <div class="columns">
+      <div class="column">
+        <a class="company" routerLink="/home">
+          <img src="/SVG/<>.svg" alt="" aria-hidden="true">
+          <span>{{ company.name }}</span>
+        </a>
+        <p>{{ 'footer.about' | translate }}</p>
+      </div>
+
+      <nav class="column" aria-labelledby="footer-company">
+        <p class="title" id="footer-company">{{ 'footer.company' | translate }}</p>
+        <a class="a-link" routerLink="/aboutus">{{ 'header.about' | translate }}</a>
+        <a class="a-link" routerLink="/services">{{ 'header.services' | translate }}</a>
+        <a class="a-link" routerLink="/contact">{{ 'header.contact' | translate }}</a>
+      </nav>
+
+      <div class="column">
+        <p class="title">{{ 'footer.contact' | translate }}</p>
+        <a class="a-link" [href]="'mailto:' + company.email">{{ company.email }}</a>
+        <a class="a-link" [href]="'tel:' + company.phone">{{ company.phone }}</a>
+        <p>{{ 'contact.info.addressValue' | translate }}</p>
+      </div>
+    </div>
+
+    <div class="bottom">
+      <p>© {{ year }} {{ company.name }}</p>
+      <div class="links">
+        @for (link of company.links; track link.label) {
+          <a class="a-link" [href]="link.url" target="_blank" rel="noopener">{{ link.label }}</a>
+        }
+      </div>
+    </div>
+  </div>
+</footer>
