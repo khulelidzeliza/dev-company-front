@@ -18,6 +18,19 @@
       "mark": "code",
       "lead": "We build websites, apps and APIs, from the first idea to launch and beyond.",
       "cta": "Start a project"
+    },
+        "path": {
+      "title": "From idea to launch",
+      "hint": "Hover over a line to see what we do.",
+      "idea": "Idea",
+      "launch": "Launch",
+      "branches": {
+        "design": { "name": "UI/UX design", "text": "You see the screens before the code, while changes are still cheap." },
+        "api": { "name": "API and backend", "text": "The server and database your site and app both rely on." },
+        "website": { "name": "Website", "text": "Opens fast and works just as well on a phone." },
+        "app": { "name": "Web application", "text": "Accounts, roles and a workflow that fits yours." },
+        "support": { "name": "Support", "text": "We stay after launch to fix and update." }
+      }
     }
   },
   "footer": {

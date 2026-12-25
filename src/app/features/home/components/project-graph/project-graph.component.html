@@ -1,0 +1,64 @@
+<section class="section">
+  <div class="container">
+    <h2>{{ 'home.path.title' | translate }}</h2>
+    <p class="hint text-muted" aria-hidden="true">{{ hint() | translate }}</p>
+
+    <!-- კომპიუტერი -->
+    <svg class="graph" [class]="state()" [class.picked]="active()" viewBox="0 0 1152 480" aria-hidden="true">
+      <path class="main" pathLength="1" d="M20 240H870" />
+
+      @for (branch of branches; track branch.key) {
+        <g class="branch" [class.hot]="active() === branch.key" [style.--i]="$index"
+          (pointerenter)="active.set(branch.key)" (pointerleave)="active.set(null)">
+          <path class="hit" [attr.d]="branch.path" />
+          <path class="line" pathLength="1" [attr.d]="branch.path" />
+          @for (dot of branch.dots; track dot) {
+            <circle class="dot" r="7" [style.--j]="$index" [attr.cx]="dot" [attr.cy]="branch.lane" />
+          }
+          <text class="label" [attr.x]="branch.labelX" [attr.y]="branch.labelY">{{ 'home.path.branches.' + branch.key + '.name' | translate }}</text>
+        </g>
+      }
+
+      <g class="support" [class.hot]="active() === 'support'"
+        (pointerenter)="active.set('support')" (pointerleave)="active.set(null)">
+        <path class="hit" d="M900 240H1140" />
+        <path class="dashed" d="M906 240H1140" />
+        <text class="label" x="960" y="216">{{ 'home.path.branches.support.name' | translate }}</text>
+      </g>
+
+      <circle class="node" cx="20" cy="240" r="10" />
+      <text class="caption" x="8" y="278">{{ 'home.path.idea' | translate }}</text>
+      <g class="launch">
+        <circle class="node" cx="880" cy="240" r="22" />
+        <path class="check" d="M871 240l7 7 12-14" />
+      </g>
+      <text class="caption caption--launch" x="880" y="294" text-anchor="middle">{{ 'home.path.launch' | translate }}</text>
+    </svg>
+
+    <!-- ტელეფონი -->
+    <ol class="steps">
+      <li class="step step--node"><p>{{ 'home.path.idea' | translate }}</p></li>
+      @for (branch of branches; track branch.key) {
+        <li class="step">
+          <svg viewBox="0 0 88 160" width="88" height="160" aria-hidden="true">
+            <path class="line" pathLength="1" d="M20 0C20 34 62 20 62 54V106C62 140 20 126 20 160" />
+            <circle class="dot" cx="62" cy="54" r="6" />
+            <circle class="dot" cx="62" cy="80" r="6" />
+            <circle class="dot" cx="62" cy="106" r="6" />
+          </svg>
+          <div>
+            <h3>{{ 'home.path.branches.' + branch.key + '.name' | translate }}</h3>
+            <p class="text-muted">{{ 'home.path.branches.' + branch.key + '.text' | translate }}</p>
+          </div>
+        </li>
+      }
+      <li class="step step--node"><p>{{ 'home.path.launch' | translate }}</p></li>
+      <li class="step step--support">
+        <div>
+          <h3>{{ 'home.path.branches.support.name' | translate }}</h3>
+          <p class="text-muted">{{ 'home.path.branches.support.text' | translate }}</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
