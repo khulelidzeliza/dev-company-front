@@ -12,6 +12,14 @@
     "lightTheme": "Switch to light theme",
 "darkTheme": "Switch to dark theme"
   },
+    "home": {
+    "hero": {
+      "title": "We write the code your business runs on",
+      "mark": "code",
+      "lead": "We build websites, apps and APIs, from the first idea to launch and beyond.",
+      "cta": "Start a project"
+    }
+  },
   "contact": {
     "title": "Tell us about your idea",
     "lead": "No technical terms needed. Write it the way you would explain it to a friend.",

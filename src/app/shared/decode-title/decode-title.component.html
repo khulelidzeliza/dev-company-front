@@ -1,0 +1,6 @@
+<span class="sr-only">{{ text() }}</span>
+<span aria-hidden="true">
+  @for (word of words(); track $index) {
+    <span class="word"><span class="letters" [class.a-mark]="word.marked">{{ word.text }}</span>{{ word.tail }}</span>
+  }
+</span>

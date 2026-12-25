@@ -4,7 +4,7 @@ import { DecodeItem } from '../text-decode/models/decode-item.model';
 
 const DURATION = 1000;
 const FRAME = 45;
-const SKIP = 'script, style, noscript, option, textarea, .sr-only';
+const SKIP = 'script, style, noscript, option, textarea, .sr-only , .code-window';
 const LOCKED = ['width', 'height', 'white-space'];
 const GEORGIAN = 'აბგდევზთიკლმნოპრსტუფქღყშჩცძწჭხჯჰ';
 const LATIN = 'abcdefghijklmnopqrstuvwxyz';
@@ -30,12 +30,21 @@ export class TextDecodeService {
     this.finish();
     const before = new Map(this.textNodes().map(node => [node, node.data]));
     change();
-    afterNextRender(() => this.zone.runOutsideAngular(() => this.start(before)), { injector: this.injector });
+  afterNextRender(() => this.start(this.textNodes().filter(node => before.get(node) !== node.data)), {
+      injector: this.injector,
+    });
+    }
+  reveal(root: HTMLElement): void {
+    if (!this.isBrowser || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    this.document.fonts.ready.then(() => {
+      this.finish();
+      this.start(this.textNodes(root));
+    });
   }
 
-  private start(before: Map<Text, string>): void {
-    const nodes = this.textNodes().filter(node => before.get(node) !== node.data && this.isOnScreen(node));
-
+  private start(changed: Text[]): void {
+    const nodes = changed.filter(node => this.isOnScreen(node));
     this.items = nodes.map(node => this.createItem(node));
     const boxes = this.items.map(item => item.element.getBoundingClientRect());
     this.items.forEach((item, index) => this.lock(item.element, boxes[index]));
@@ -55,8 +64,8 @@ export class TextDecodeService {
       }
       this.frameId = requestAnimationFrame(tick);
     };
-    tick(startedAt);
-  }
+    this.zone.runOutsideAngular(() => tick(startedAt));
+    }
 
   private createItem(node: Text): DecodeItem {
     const element = node.parentElement!;
@@ -155,8 +164,9 @@ export class TextDecodeService {
     LOCKED.forEach(property => element.style.removeProperty(property));
   }
 
-  private textNodes(): Text[] {
-    const walker = this.document.createTreeWalker(this.document.body, NodeFilter.SHOW_TEXT);
+    private textNodes(root: HTMLElement = this.document.body): Text[] {
+    const walker = this.document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    
     const nodes: Text[] = [];
     while (walker.nextNode()) {
       const node = walker.currentNode as Text;

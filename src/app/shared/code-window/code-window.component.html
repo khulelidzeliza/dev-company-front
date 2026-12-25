@@ -1,1 +1,11 @@
-<p>code-window works!</p>
+<div class="code-window" aria-hidden="true">
+  <div class="file">{{ snippet().file }}</div>
+  <div class="code" [style.--rows]="rows()">
+    @for (line of lines(); track $index) {
+      <div class="line" [class.line--active]="$last">
+        <span class="number">{{ $index + 1 }}</span>
+        <span class="text">@for (token of line; track $index) {<span [class]="token.kind">{{ token.text }}</span>}</span>
+      </div>
+    }
+  </div>
+</div>
