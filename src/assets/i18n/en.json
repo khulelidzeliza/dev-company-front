@@ -1,0 +1,57 @@
+{
+  "header": {
+    "home": "Home",
+    "services": "Services",
+    "about": "About us",
+    "developers": "Developers",
+    "contact": "Contact",
+    "cta": "Get in touch",
+    "navLabel": "Main navigation",
+    "toggleMenu": "Toggle navigation menu",
+    "switchLanguage": "ქართულზე გადართვა"
+  },
+  "contact": {
+    "title": "Tell us about your idea",
+    "lead": "No technical terms needed. Write it the way you would explain it to a friend.",
+    "form": {
+      "name": "Name",
+      "namePlaceholder": "Your name",
+      "nameError": "Enter your name",
+      "email": "Email",
+      "emailError": "Enter a valid email",
+      "service": "What do you need?",
+      "message": "Tell us about the idea",
+      "messagePlaceholder": "What do you do, and what should change?",
+      "messageError": "Two sentences are enough",
+      "send": "Send",
+      "sending": "Sending…",
+      "failed": "Your message wasn't sent. Please try again."
+    },
+    "service": {
+      "WEBSITE": "Websites",
+      "WEB_APP": "Web applications",
+      "API": "API and backend",
+      "DESIGN": "UI/UX design",
+      "SUPPORT": "Support"
+    },
+    "thanks": {
+      "title": "Thank you, we got it",
+      "text": "A developer will read your message and reply by email.",
+      "again": "New message"
+    },
+    "info": {
+      "email": "Email",
+      "phone": "Phone",
+      "address": "Address",
+      "addressValue": "[Street, city]",
+      "hours": "Working hours",
+      "hoursValue": "[Days and hours]"
+    },
+    "steps": {
+      "title": "What happens next",
+      "read": { "title": "We read it", "text": "A developer reads your message and sends you questions." },
+      "meet": { "title": "We meet", "text": "Online or at the office, we work out what you need." },
+      "plan": { "title": "You get a plan", "text": "Stages, timeline and price, all in writing." }
+    }
+  }
+}

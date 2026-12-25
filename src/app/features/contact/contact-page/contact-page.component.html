@@ -1,7 +1,7 @@
 <section class="intro">
   <div class="container a-hero">
-    <h1>მოგვიყევით თქვენს იდეაზე</h1>
-    <p class="lead">ტექნიკური ტერმინები საჭირო არ არის. დაწერეთ ისე, როგორც მეგობარს აუხსნიდით.</p>
+    <h1>{{ 'contact.title' | translate }}</h1>
+    <p class="lead">{{ 'contact.lead' | translate }}</p>
   </div>
 </section>
 
@@ -14,13 +14,13 @@
 
 <section class="section section--alt">
   <div class="container">
-    <h2>რა მოხდება წერილის შემდეგ</h2>
+    <h2>{{ 'contact.steps.title' | translate }}</h2>
     <ol class="steps a-stagger">
-      @for (step of steps; track step.title) {
+      @for (step of steps; track step) {
         <li class="step a-reveal">
           <span class="step-number mono">0{{ $index + 1 }}</span>
-          <h3>{{ step.title }}</h3>
-          <p class="text-muted">{{ step.text }}</p>
+          <h3>{{ 'contact.steps.' + step + '.title' | translate }}</h3>
+          <p class="text-muted">{{ 'contact.steps.' + step + '.text' | translate }}</p>
         </li>
       }
     </ol>

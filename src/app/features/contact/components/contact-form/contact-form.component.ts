@@ -3,10 +3,11 @@ import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angula
 import { Store } from '@ngrx/store';
 import { ContactActions } from '../../../../store/contact-store/contact.actions';
 import { contactFeature } from '../../../../store/contact-store/contact.reducer';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-contact-form',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, TranslatePipe ],
   templateUrl: './contact-form.component.html',
   styleUrl: './contact-form.component.scss'
 })
@@ -14,7 +15,8 @@ export class ContactFormComponent implements OnDestroy {
   private readonly fb = inject(NonNullableFormBuilder);
   private readonly store = inject(Store);
 
-  readonly services = ['ვებსაიტები', 'ვებაპლიკაციები', 'API და backend', 'UI/UX დიზაინი', 'მხარდაჭერა'];
+  // readonly services = ['ვებსაიტები', 'ვებაპლიკაციები', 'API და backend', 'UI/UX დიზაინი', 'მხარდაჭერა'];
+  readonly services = ['WEBSITE', 'WEB_APP', 'API', 'DESIGN', 'SUPPORT'];
   readonly status = this.store.selectSignal(contactFeature.selectStatus);
 
   readonly form = this.fb.group({

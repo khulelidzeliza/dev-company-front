@@ -1,10 +1,20 @@
 <dl class="info">
-  @for (item of items; track item.label) {
-    <div class="info-item">
-      <dt>{{ item.label }}</dt>
-      <dd>{{ item.value }}</dd>
-    </div>
-  }
+  <div class="info-item">
+    <dt>{{ 'contact.info.email' | translate }}</dt>
+    <dd>{{ email }}</dd>
+  </div>
+  <div class="info-item">
+    <dt>{{ 'contact.info.phone' | translate }}</dt>
+    <dd>{{ phone }}</dd>
+  </div>
+  <div class="info-item">
+    <dt>{{ 'contact.info.address' | translate }}</dt>
+    <dd>{{ 'contact.info.addressValue' | translate }}</dd>
+  </div>
+  <div class="info-item">
+    <dt>{{ 'contact.info.hours' | translate }}</dt>
+    <dd>{{ 'contact.info.hoursValue' | translate }}</dd>
+  </div>
 </dl>
 
 <div class="links">

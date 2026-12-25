@@ -1,18 +1,15 @@
 import { Component } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-contact-info',
-  imports: [],
+  imports: [TranslatePipe],
   templateUrl: './contact-info.component.html',
   styleUrl: './contact-info.component.scss'
 })
 export class ContactInfoComponent {
-  readonly items = [
-    { label: 'ელფოსტა', value: '[ელფოსტა]' },
-    { label: 'ტელეფონი', value: '[ტელეფონი]' },
-    { label: 'მისამართი', value: '[ქუჩა, ქალაქი]' },
-    { label: 'სამუშაო საათები', value: '[დღეები და საათები]' },
-  ];
+  readonly email = '[ელფოსტა]';
+  readonly phone = '[ტელეფონი]';
 
   readonly links = [
     { label: 'GitHub', url: 'https://github.com' },
