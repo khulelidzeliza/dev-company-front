@@ -1,0 +1,25 @@
+<article class="card aside-card skills">
+  <h2 class="aside-card__title">{{ 'developerDetail.technologies' | translate }}</h2>
+
+  @if (profile()?.primaryStack?.length) {
+    <div class="skills__group">
+      <p class="skills__label">{{ 'developerDetail.primary' | translate }}</p>
+      <ul class="skills__list">
+        @for (tech of profile()?.primaryStack ?? []; track tech) {
+          <li class="chip skills__chip skills__chip--primary">{{ tech }}</li>
+        }
+      </ul>
+    </div>
+  }
+
+  @if (profile()?.secondaryStack?.length) {
+    <div class="skills__group">
+      <p class="skills__label">{{ 'developerDetail.secondary' | translate }}</p>
+      <ul class="skills__list">
+        @for (tech of profile()?.secondaryStack ?? []; track tech) {
+          <li class="chip skills__chip">{{ tech }}</li>
+        }
+      </ul>
+    </div>
+  }
+</article>

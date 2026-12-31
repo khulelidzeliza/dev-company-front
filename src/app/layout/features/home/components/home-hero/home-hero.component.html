@@ -1,0 +1,10 @@
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container hero__grid">
+    <div class="hero__text a-hero">
+      <h1 id="hero-title"><app-decode-title [text]="'home.hero.title' | translate" [mark]="'home.hero.mark' | translate" /></h1>
+      <p class="lead">{{ 'home.hero.lead' | translate }}</p>
+      <a class="btn btn--primary" routerLink="/contact">{{ 'home.hero.cta' | translate }}</a>
+    </div>
+    <app-code-window class="a-code" [snippets]="snippets" />
+  </div>
+</section>

@@ -5,7 +5,7 @@ import { DecodeItem } from '../text-decode/models/decode-item.model';
 const DURATION = 1000;
 const FRAME = 45;
 const SKIP = 'script, style, noscript, option, textarea, .sr-only , .code-window';
-const LOCKED = ['width', 'height', 'white-space'];
+const LOCKED = ['width', 'height', 'white-space', 'overflow'];
 const GEORGIAN = 'აბგდევზთიკლმნოპრსტუფქღყშჩცძწჭხჯჰ';
 const LATIN = 'abcdefghijklmnopqrstuvwxyz';
 const SYMBOLS = '<>:"?{}!@#$%^&*()_';
@@ -157,7 +157,8 @@ export class TextDecodeService {
   private lock(element: HTMLElement, box: DOMRect): void {
     element.style.setProperty('width', `${box.width}px`);
     element.style.setProperty('height', `${box.height}px`);
-    element.style.setProperty('white-space', 'pre');
+    element.style.setProperty('white-space', 'pre-wrap');
+    element.style.setProperty('overflow', 'clip');
   }
 
   private unlock(element: HTMLElement): void {

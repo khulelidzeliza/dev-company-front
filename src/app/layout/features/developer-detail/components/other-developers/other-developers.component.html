@@ -1,0 +1,26 @@
+<section class="section section--alt others" aria-labelledby="other-developers-title">
+  <div class="container">
+    <div class="others__head">
+      <h2 id="other-developers-title">{{ 'developerDetail.others.title' | translate }}</h2>
+      <a class="others__all a-link" routerLink="/developers">
+        {{ 'developerDetail.others.all' | translate }} <span class="a-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    @if (developers().length) {
+      <ul class="others__grid a-stagger">
+        @for (developer of developers(); track developer.id) {
+          <li class="others__item a-reveal">
+            <a class="card other a-card" [routerLink]="['/developer', developer.id]">
+              <app-developer-avatar class="other__avatar" [avatarUrl]="developer.avatarUrl" />
+              <span class="other__body">
+                <span class="other__name">{{ developer.name || ('developers.namePlaceholder' | translate) }}</span>
+                <span class="other__role">{{ 'developers.roles.' + developer.role | translate }}</span>
+              </span>
+            </a>
+          </li>
+        }
+      </ul>
+    }
+  </div>
+</section>

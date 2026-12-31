@@ -1,0 +1,16 @@
+<section class="section" aria-labelledby="process-title">
+  <div class="container">
+    <p class="eyebrow">{{ 'home.process.eyebrow' | translate }}</p>
+    <h2 id="process-title">{{ 'home.process.title' | translate }}</h2>
+
+    <ol class="process a-stagger">
+      @for (step of steps; track step) {
+        <li class="process__step a-reveal">
+          <span class="process__number mono">0{{ $index + 1 }}</span>
+          <h3>{{ 'home.process.steps.' + step + '.title' | translate }}</h3>
+          <p class="text-muted">{{ 'home.process.steps.' + step + '.text' | translate }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>

@@ -1,7 +1,7 @@
 <header class="site-header a-head">
   <a class="company" routerLink="/home" aria-label="company home">
     <img src="/SVG/<>.svg" alt="" aria-hidden="true">
-    <span>company</span>
+    <span>[კომპანია]</span>
   </a>
 
   <button type="button" class="menu-toggle" [attr.aria-label]="'header.toggleMenu' | translate" aria-controls="site-nav" [attr.aria-expanded]="menuOpen" (click)="toggleMenu()">
@@ -11,8 +11,9 @@
  <div class="menu" [class.open]="menuOpen">
   <nav id="site-nav" [attr.aria-label]="'header.navLabel' | translate">
     <a class="a-link" routerLink="/home" (click)="closeMenu()">{{ 'header.home' | translate }}</a>
-    <a class="a-link" routerLink="/services" (click)="closeMenu()">{{ 'header.services' | translate }}</a>
+    <a class="a-link" routerLink="/home" fragment="services" (click)="closeMenu()">{{ 'header.services' | translate }}</a>
     <a class="a-link" routerLink="/aboutus" (click)="closeMenu()">{{ 'header.about' | translate }}</a>
+    <a class="a-link" routerLink="/developers" (click)="closeMenu()">{{ 'header.developers' | translate }}</a>
     <a class="a-link" routerLink="/contact" (click)="closeMenu()">{{ 'header.contact' | translate }}</a>
   </nav>
 
@@ -30,5 +31,7 @@
   <button type="button" class="lang-btn" [attr.aria-label]="'header.switchLanguage' | translate" (click)="toggleLanguage()">
     {{ language() === 'ka' ? 'EN' : 'ქარ' }}
   </button>
+
+  <a class="btn btn--primary a-btn header-cta" routerLink="/contact" (click)="closeMenu()">{{ 'header.cta' | translate }}</a>
 </div>
 </header>

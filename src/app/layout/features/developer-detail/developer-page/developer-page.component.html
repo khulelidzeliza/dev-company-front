@@ -1,0 +1,50 @@
+@if (developer(); as member) {
+  <section class="developer" aria-labelledby="developer-name">
+    <div class="container">
+      <app-profile-header [developer]="member" />
+
+      <div class="developer__body">
+        <div class="developer__main">
+          <section aria-labelledby="developer-about-title">
+            <h2 id="developer-about-title" class="developer__label">{{ 'developerDetail.about' | translate }}</h2>
+            <p class="developer__bio">{{ member.profile?.bio || ('developerDetail.placeholders.bio' | translate) }}</p>
+          </section>
+
+          <section aria-labelledby="developer-experience-title">
+            <h2 id="developer-experience-title" class="developer__label">{{ 'developerDetail.experience' | translate }}</h2>
+            <app-experience-timeline [items]="member.profile?.experience ?? []" [role]="member.role" />
+          </section>
+
+          <section aria-labelledby="developer-projects-title">
+            <h2 id="developer-projects-title" class="developer__label">{{ 'developerDetail.projects' | translate }}</h2>
+            @if (member.profile?.projects?.length) {
+              <ul class="developer__projects a-stagger">
+                @for (project of member.profile?.projects ?? []; track project.id) {
+                  <li class="a-reveal">
+                    <app-project-card [project]="project" />
+                  </li>
+                }
+              </ul>
+            }
+          </section>
+        </div>
+
+        <aside class="developer__aside">
+          <app-skills-card [profile]="member.profile" />
+          <app-facts-card [profile]="member.profile" />
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <app-other-developers [developers]="others()" />
+} @else {
+  <section class="section" aria-labelledby="developer-missing-title">
+    <div class="container developer__missing">
+      <p class="eyebrow">{{ 'developerDetail.notFound.eyebrow' | translate }}</p>
+      <h1 id="developer-missing-title">{{ 'developerDetail.notFound.title' | translate }}</h1>
+      <p class="lead">{{ 'developerDetail.notFound.text' | translate }}</p>
+      <a class="btn btn--primary a-btn" routerLink="/developers">{{ 'developerDetail.back' | translate }}</a>
+    </div>
+  </section>
+}

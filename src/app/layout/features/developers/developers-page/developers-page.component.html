@@ -1,0 +1,35 @@
+<section class="section" aria-labelledby="developers-title">
+  <div class="container">
+    <header class="developers__head">
+      <p class="eyebrow">{{ 'developers.eyebrow' | translate }}</p>
+      <h1 id="developers-title">{{ 'developers.title' | translate }}</h1>
+      <p class="lead">{{ 'developers.lead' | translate }}</p>
+    </header>
+
+    <div class="developers__bar">
+      <app-role-filter [options]="roleOptions()" [active]="activeRole()" (select)="activeRole.set($event)" />
+      <p class="developers__count">{{ countKey() | translate: { count: total() } }}</p>
+    </div>
+
+    @if (filtered().length) {
+      <ul class="developers__grid a-stagger">
+        @for (developer of filtered(); track developer.id) {
+          <li class="a-reveal">
+            <app-developer-card [developer]="developer" />
+          </li>
+        }
+      </ul>
+    } @else {
+      <p class="text-muted developers__empty">{{ 'developers.empty' | translate }}</p>
+    }
+
+    <div class="hiring a-reveal">
+      <div class="hiring__text">
+        <p class="eyebrow">{{ 'developers.hiring.eyebrow' | translate }}</p>
+        <h2>{{ 'developers.hiring.title' | translate }}</h2>
+        <p>{{ 'developers.hiring.text' | translate }}</p>
+      </div>
+      <a class="btn btn--primary a-btn hiring__btn" routerLink="/contact">{{ 'developers.hiring.button' | translate }}</a>
+    </div>
+  </div>
+</section>

@@ -12,12 +12,12 @@
       <nav class="column" aria-labelledby="footer-company">
         <p class="title" id="footer-company">{{ 'footer.company' | translate }}</p>
         <a class="a-link" routerLink="/aboutus">{{ 'header.about' | translate }}</a>
-        <a class="a-link" routerLink="/services">{{ 'header.services' | translate }}</a>
+        <a class="a-link" routerLink="/home" fragment="services">{{ 'header.services' | translate }}</a>
         <a class="a-link" routerLink="/contact">{{ 'header.contact' | translate }}</a>
       </nav>
 
-      <div class="column">
-        <p class="title">{{ 'footer.contact' | translate }}</p>
+      <div class="column" role="group" aria-labelledby="footer-contact">
+        <p class="title" id="footer-contact">{{ 'footer.contact' | translate }}</p>
         <a class="a-link" [href]="'mailto:' + company.email">{{ company.email }}</a>
         <a class="a-link" [href]="'tel:' + company.phone">{{ company.phone }}</a>
         <p>{{ 'contact.info.addressValue' | translate }}</p>

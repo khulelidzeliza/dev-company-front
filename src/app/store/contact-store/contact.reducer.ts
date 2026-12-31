@@ -1,6 +1,6 @@
 import { createFeature, createReducer, on } from '@ngrx/store';
 import { ContactActions } from './contact.actions';
-import { ContactState } from '../../features/contact/models/contact.model';
+import { ContactState } from '../../layout/features/contact/models/contact.model';
 
 const initialState: ContactState = { status: 'idle' };
 

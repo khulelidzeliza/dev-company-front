@@ -1,0 +1,22 @@
+<article class="card project">
+  <div class="project__media">
+    @if (project().imageUrl; as imageUrl) {
+      <img [src]="imageUrl" [alt]="project().name || ('developerDetail.placeholders.projectName' | translate)" />
+    } @else {
+      <span>{{ 'developerDetail.placeholders.projectImage' | translate }}</span>
+    }
+  </div>
+
+  <div class="project__body">
+    <h3 class="project__name">{{ project().name || ('developerDetail.placeholders.projectName' | translate) }}</h3>
+    <p class="project__desc">{{ project().description || ('developerDetail.placeholders.projectDescription' | translate) }}</p>
+
+    @if (project().techStack?.length) {
+      <ul class="project__stack">
+        @for (tech of project().techStack ?? []; track tech) {
+          <li class="chip">{{ tech }}</li>
+        }
+      </ul>
+    }
+  </div>
+</article>

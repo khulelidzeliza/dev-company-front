@@ -1,0 +1,22 @@
+<ol class="experience">
+  @for (item of items(); track $index) {
+    <li class="experience__item">
+      <p class="experience__period">
+        {{ item.period || ('developerDetail.placeholders.experiencePeriods.' + $index | translate) }}
+      </p>
+      <h3 class="experience__title">
+        @if (item.title) {
+          {{ item.title }}
+        } @else if ($index === 0) {
+          {{ 'developers.roles.' + role() | translate }} · {{ 'developerDetail.placeholders.company' | translate }}
+        } @else {
+          {{ 'developerDetail.placeholders.experienceTitles.' + $index | translate }}
+        }
+      </h3>
+      @let description = item.description || ('developerDetail.placeholders.experienceDescriptions.' + $index | translate);
+      @if (description) {
+        <p class="experience__desc">{{ description }}</p>
+      }
+    </li>
+  }
+</ol>

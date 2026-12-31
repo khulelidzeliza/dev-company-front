@@ -1,0 +1,13 @@
+<section class="section section--alt story" aria-labelledby="story-title">
+  <div class="container story__grid">
+    <div>
+      <p class="eyebrow">{{ 'about.story.eyebrow' | translate }}</p>
+      <h2 id="story-title">{{ 'about.story.title' | translate }}</h2>
+    </div>
+    <div class="story__text">
+      @for (paragraph of paragraphs; track paragraph) {
+        <p>{{ 'about.story.paragraphs.' + paragraph | translate }}</p>
+      }
+    </div>
+  </div>
+</section>

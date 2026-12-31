@@ -1,0 +1,35 @@
+<section class="section" aria-labelledby="team-title">
+  <div class="container">
+    <div class="team__head">
+      <div>
+        <p class="eyebrow">{{ 'home.team.eyebrow' | translate }}</p>
+        <h2 id="team-title">{{ 'home.team.title' | translate }}</h2>
+      </div>
+      <a class="btn btn--ghost a-btn team__all" routerLink="/developers">
+        {{ 'home.team.all' | translate }} <span class="a-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <ul class="team a-stagger">
+      @for (member of members(); track member.id) {
+        <li class="card team__card a-card a-reveal">
+          <span class="avatar team__avatar" aria-hidden="true">
+            @if (member.avatarUrl; as avatarUrl) {
+              <img [src]="avatarUrl" alt="" />
+            } @else {
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8.5" r="3.5" />
+                <path d="M4.5 20a7.5 7.5 0 0 1 15 0" />
+              </svg>
+            }
+          </span>
+          <h3 [id]="'team-name-' + member.id">{{ member.name || ('home.team.namePlaceholder' | translate) }}</h3>
+          <p class="team__role">{{ 'home.team.roles.' + member.role | translate }}</p>
+          <a class="team__link a-link" [routerLink]="['/developer', member.id]" [attr.aria-labelledby]="'team-name-' + member.id">
+            {{ 'home.team.profile' | translate }} <span class="a-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

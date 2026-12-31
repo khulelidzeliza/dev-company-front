@@ -5,12 +5,203 @@
     "about": "About us",
     "developers": "Developers",
     "contact": "Contact",
-    "cta": "Get in touch",
+    "cta": "Start a project",
     "navLabel": "Main navigation",
     "toggleMenu": "Toggle navigation menu",
     "switchLanguage": "ქართულზე გადართვა",
     "lightTheme": "Switch to light theme",
     "darkTheme": "Switch to dark theme"
+  },
+  "developers": {
+    "eyebrow": "Team",
+    "title": "Our developers",
+    "lead": "Meet the people who will work on your project. Click any card to see more.",
+    "filtersLabel": "Role filter",
+    "count": {
+      "one": "{{count}} developer",
+      "other": "{{count}} developers"
+    },
+    "namePlaceholder": "[Full name]",
+    "profile": "View profile",
+    "empty": "No developers in this role yet.",
+    "filters": {
+      "all": "All",
+      "frontend": "Frontend",
+      "backend": "Backend",
+      "mobile": "Mobile",
+      "devops": "DevOps",
+      "design": "Design"
+    },
+    "roles": {
+      "frontend": "Frontend developer",
+      "backend": "Backend developer",
+      "mobile": "Mobile developer",
+      "devops": "DevOps engineer",
+      "design": "UI/UX designer"
+    },
+    "hiring": {
+      "eyebrow": "Careers",
+      "title": "Want to join our team?",
+      "text": "Send us your CV and tell us what you love working on.",
+      "button": "Contact us"
+    }
+  },
+  "developerDetail": {
+    "back": "All developers",
+    "workWith": "Work with them",
+    "about": "About",
+    "experience": "Experience",
+    "projects": "Projects",
+    "technologies": "Technologies",
+    "primary": "Core",
+    "secondary": "Also",
+    "facts": {
+      "title": "Quick facts",
+      "team": "On the team",
+      "languages": "Languages",
+      "focus": "Focus",
+      "since": "Since {{year}}"
+    },
+    "placeholders": {
+      "tagline": "[One or two sentences: what they work on and what they love about their craft.]",
+      "bio": "[More detail here: how they got into programming, the kinds of projects they work on and what interests them. 3–4 sentences is enough.]",
+      "location": "[City]",
+      "experience": "[X] years of experience",
+      "experienceYears": "{{count}} years of experience",
+      "teamSince": "[Year]",
+      "languages": "Georgian, English",
+      "focus": "Web interfaces",
+      "company": "[Company]",
+      "experiencePeriods": {
+        "0": "[Year] — Present",
+        "1": "[Year] — [Year]",
+        "2": "[Year] — [Year]"
+      },
+      "experienceTitles": {
+        "1": "[Position] · [Previous company]",
+        "2": "[Education] · [University / Course]"
+      },
+      "experienceDescriptions": {
+        "0": "[What you do on the team.]",
+        "1": "[Short description.]",
+        "2": ""
+      },
+      "projectImage": "[Project image]",
+      "projectName": "[Project name]",
+      "projectDescription": "[What you did on this project.]"
+    },
+    "others": {
+      "title": "Other developers",
+      "all": "View all"
+    },
+    "notFound": {
+      "eyebrow": "404",
+      "title": "Developer not found",
+      "text": "This profile doesn't exist or has been removed. Head back to the team page and pick another developer."
+    }
+  },
+  "about": {
+    "hero": {
+      "eyebrow": "Who we are",
+      "lead": "Developers who",
+      "mark": "love",
+      "tail": "what they do",
+      "text": "[Company] is a small but strong team. What matters to us is quality, honest relationships and a product that actually works."
+    },
+    "story": {
+      "eyebrow": "Story",
+      "title": "How we started",
+      "paragraphs": {
+        "founding": "[Company] was founded in [year] by [founders' names]. [Tell how you met — for example, you worked together at another company or studied together.]",
+        "problem": "[What problem did you see in the market, and why did you decide to start your own company?]",
+        "today": "Today our team has [X] developers. Together we build products for clients in [countries/cities]."
+      }
+    },
+    "timeline": {
+      "eyebrow": "Years",
+      "title": "Our journey",
+      "steps": {
+        "founded": {
+          "label": "01",
+          "year": "[Year]",
+          "title": "Founded",
+          "text": "[How many people you started with and what the first project was.]"
+        },
+        "firstClient": {
+          "label": "02",
+          "year": "[Year]",
+          "title": "First big client",
+          "text": "[A significant project or partnership.]"
+        },
+        "growth": {
+          "label": "03",
+          "year": "[Year]",
+          "title": "The team grows",
+          "text": "[New directions, an office or new members.]"
+        },
+        "today": {
+          "label": "Now",
+          "year": "Today",
+          "title": "[X] developers, [X]+ projects",
+          "text": "We keep growing and looking for new challenges."
+        }
+      }
+    },
+    "missionVision": {
+      "mission": {
+        "eyebrow": "Mission",
+        "text": "We help businesses turn ideas into reliable digital products."
+      },
+      "vision": {
+        "eyebrow": "Vision",
+        "text": "[Your vision here — where you want the company to be in 5 years.]"
+      }
+    },
+    "values": {
+      "eyebrow": "Values",
+      "title": "What we believe",
+      "items": {
+        "quality": {
+          "title": "Quality",
+          "text": "We write code that is still easy to read and evolve years later."
+        },
+        "transparency": {
+          "title": "Transparency",
+          "text": "Deadlines, prices and progress — everything open and clear."
+        },
+        "partnership": {
+          "title": "Partnership",
+          "text": "We work with the client as one team, not just as a contractor."
+        },
+        "learning": {
+          "title": "Continuous learning",
+          "text": "Technology changes — we grow along with it."
+        }
+      }
+    },
+    "founders": {
+      "eyebrow": "Founders",
+      "title": "Who stands behind the company",
+      "profile": "Profile",
+      "items": {
+        "ceo": {
+          "name": "[Full name]",
+          "role": "Co-founder · CEO",
+          "bio": "[One sentence about this person.]"
+        },
+        "cto": {
+          "name": "[Full name]",
+          "role": "Co-founder · CTO",
+          "bio": "[One sentence about this person.]"
+        }
+      }
+    },
+    "cta": {
+      "title": "Want to get to know us better?",
+      "text": "Meet our team or write to us directly.",
+      "team": "Team",
+      "contact": "Contact us"
+    }
   },
   "home": {
     "hero": {
@@ -31,6 +222,97 @@
         "app": { "name": "Web application", "text": "Accounts, roles and a workflow that fits yours." },
         "support": { "name": "Support", "text": "We stay after launch to fix and update." }
       }
+    },
+    "services": {
+      "eyebrow": "Services",
+      "title": "What we offer",
+      "lead": "A full cycle in one team — from planning to design, from code to launch.",
+      "items": {
+        "web": {
+          "title": "Web development",
+          "text": "Fast, secure websites, web applications, online stores and admin panels."
+        },
+        "mobile": {
+          "title": "Mobile apps",
+          "text": "iOS and Android apps — native or cross-platform, ready for the App Store and Google Play."
+        },
+        "backend": {
+          "title": "Backend and API",
+          "text": "A reliable server side, databases and integrations with external systems."
+        },
+        "design": {
+          "title": "UI/UX design",
+          "text": "User research, prototypes and an interface that is easy to use."
+        },
+        "devops": {
+          "title": "DevOps and cloud",
+          "text": "Automated deployments, server management, monitoring and cloud infrastructure."
+        },
+        "consulting": {
+          "title": "Technical consulting",
+          "text": "Architecture review, code audit and choosing the right technologies for your project."
+        }
+      }
+    },
+    "process": {
+      "eyebrow": "Process",
+      "title": "How we work",
+      "steps": {
+        "discovery": {
+          "title": "Discovery",
+          "text": "We listen to your idea and define goals, deadlines and budget."
+        },
+        "design": {
+          "title": "Design",
+          "text": "We build a prototype so you can see how it will look before any code."
+        },
+        "development": {
+          "title": "Development",
+          "text": "We write code in short stages and show you the result at every one."
+        },
+        "launch": {
+          "title": "Launch and support",
+          "text": "We launch the product and stay by your side for updates."
+        }
+      }
+    },
+    "about": {
+      "eyebrow": "Who we are",
+      "title": "We developers built the company we would want to work at ourselves",
+      "text": "[Company] was founded in [year]. [Briefly — how the team came together and why you decided to start your own company.]",
+      "link": "Our story",
+      "values": {
+        "code": {
+          "title": "Clean code",
+          "text": "We write it so someone else can pick it up easily tomorrow."
+        },
+        "transparency": {
+          "title": "Transparency",
+          "text": "You always know where your project stands."
+        },
+        "partnership": {
+          "title": "Partnership",
+          "text": "Your success is our success."
+        }
+      }
+    },
+    "team": {
+      "eyebrow": "Team",
+      "title": "Meet our developers",
+      "all": "All developers",
+      "profile": "Profile",
+      "namePlaceholder": "[Full name]",
+      "roles": {
+        "frontend": "Frontend developer",
+        "backend": "Backend developer",
+        "mobile": "Mobile developer",
+        "design": "UI/UX designer"
+      }
+    },
+    "cta": {
+      "title": "Have an idea? Let's build it together.",
+      "text": "Write to us and we'll get back to you within 24 hours.",
+      "button": "Contact us"
     }
   },
   "footer": {

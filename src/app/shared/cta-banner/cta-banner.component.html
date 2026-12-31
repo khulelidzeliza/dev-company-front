@@ -1,1 +1,16 @@
-<p>cta-banner works!</p>
+<section class="section" [class.section--alt]="alt()" aria-labelledby="cta-title">
+  <div class="container">
+    <div class="cta">
+      <div class="cta__text">
+        <h2 id="cta-title">{{ titleKey() | translate }}</h2>
+        <p>{{ textKey() | translate }}</p>
+      </div>
+      <div class="cta__actions">
+        @if (secondaryKey()) {
+          <a class="btn cta__secondary a-btn" [routerLink]="secondaryLink()">{{ secondaryKey() | translate }}</a>
+        }
+        <a class="btn btn--light a-btn cta__btn" [routerLink]="primaryLink()">{{ primaryKey() | translate }}</a>
+      </div>
+    </div>
+  </div>
+</section>

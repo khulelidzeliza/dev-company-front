@@ -1,7 +1,7 @@
 import { inject } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { catchError, exhaustMap, map, of } from 'rxjs';
-import { ContactService } from '../../features/contact/services/contact.service';
+import { ContactService } from '../../layout/features/contact/services/contact.service';
 import { ContactActions } from './contact.actions';
 
 export const sendContact = createEffect(

@@ -1,5 +1,5 @@
 import { createActionGroup, emptyProps, props } from '@ngrx/store';
-import { ContactRequest } from '../../features/contact/models/contact.model';
+import { ContactRequest } from '../../layout/features/contact/models/contact.model';
 
 export const ContactActions = createActionGroup({
   source: 'Contact',

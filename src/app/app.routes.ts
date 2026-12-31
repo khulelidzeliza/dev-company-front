@@ -1,16 +1,16 @@
 import { Routes } from '@angular/router';
-import { HomePageComponent } from './features/home/home-page/home-page.component';
-import { ServicesGridComponent } from './features/home/components/services-grid/services-grid.component';
-import { AboutPageComponent } from './features/about/about-page/about-page.component';
-import { DevelopersPageComponent } from './features/developers/developers-page/developers-page.component';
-import { ContactPageComponent } from './features/contact/contact-page/contact-page.component';
-import { DeveloperPageComponent } from './features/developer-detail/developer-page/developer-page.component';
+import { HomePageComponent } from './layout/features/home/home-page/home-page.component';
+import { AboutPageComponent } from './layout/features/about/about-page/about-page.component';
+import { DevelopersPageComponent } from './layout/features/developers/developers-page/developers-page.component';
+import { ContactPageComponent } from './layout/features/contact/contact-page/contact-page.component';
+import { DeveloperPageComponent } from './layout/features/developer-detail/developer-page/developer-page.component';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
   { path: 'home', component: HomePageComponent },
-  { path: 'services', component: ServicesGridComponent },
   { path: 'aboutus', component: AboutPageComponent },
-  { path: 'developer', component: DeveloperPageComponent },
+  { path: 'developers', component: DevelopersPageComponent },
+  { path: 'developer/:id', component: DeveloperPageComponent },
   { path: 'contact', component: ContactPageComponent },
+  { path: '**', redirectTo: 'home' },
 ];

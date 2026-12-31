@@ -1,0 +1,24 @@
+<article class="card aside-card facts">
+  <h2 class="aside-card__title">{{ 'developerDetail.facts.title' | translate }}</h2>
+
+  <dl class="facts__list">
+    <div class="facts__row">
+      <dt>{{ 'developerDetail.facts.team' | translate }}</dt>
+      <dd>
+        @if (profile()?.joinedYear; as year) {
+          {{ 'developerDetail.facts.since' | translate: { year: year } }}
+        } @else {
+          {{ 'developerDetail.placeholders.teamSince' | translate }}
+        }
+      </dd>
+    </div>
+    <div class="facts__row">
+      <dt>{{ 'developerDetail.facts.languages' | translate }}</dt>
+      <dd>{{ profile()?.languages?.join(', ') || ('developerDetail.placeholders.languages' | translate) }}</dd>
+    </div>
+    <div class="facts__row">
+      <dt>{{ 'developerDetail.facts.focus' | translate }}</dt>
+      <dd>{{ profile()?.focus || ('developerDetail.placeholders.focus' | translate) }}</dd>
+    </div>
+  </dl>
+</article>

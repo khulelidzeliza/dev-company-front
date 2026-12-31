@@ -1,0 +1,15 @@
+<section class="section section--alt" aria-labelledby="values-title">
+  <div class="container">
+    <p class="eyebrow">{{ 'about.values.eyebrow' | translate }}</p>
+    <h2 id="values-title">{{ 'about.values.title' | translate }}</h2>
+
+    <ul class="values">
+      @for (value of values; track value) {
+        <li class="values__item a-reveal">
+          <h3>{{ 'about.values.items.' + value + '.title' | translate }}</h3>
+          <p class="text-muted">{{ 'about.values.items.' + value + '.text' | translate }}</p>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,27 @@
+<section class="section" aria-labelledby="about-title">
+  <div class="container">
+    <p class="eyebrow">{{ 'about.hero.eyebrow' | translate }}</p>
+    <h1 id="about-title" class="about-hero__title">
+      {{ 'about.hero.lead' | translate }}
+      <span class="about-hero__mark">{{ 'about.hero.mark' | translate }}</span>
+      {{ 'about.hero.tail' | translate }}
+    </h1>
+    <p class="lead about-hero__text">{{ 'about.hero.text' | translate }}</p>
+  </div>
+</section>
+
+<app-our-story />
+<app-company-timeline />
+<app-mission-vision />
+<app-company-values />
+<app-founders />
+
+<app-cta-banner
+  titleKey="about.cta.title"
+  textKey="about.cta.text"
+  secondaryKey="about.cta.team"
+  secondaryLink="/developers"
+  primaryKey="about.cta.contact"
+  primaryLink="/contact"
+  [alt]="true"
+/>

@@ -1,0 +1,27 @@
+<section class="section" aria-labelledby="founders-title">
+  <div class="container">
+    <p class="eyebrow">{{ 'about.founders.eyebrow' | translate }}</p>
+    <h2 id="founders-title">{{ 'about.founders.title' | translate }}</h2>
+
+    <ul class="founders">
+      @for (founder of founders; track founder.key) {
+        <li class="card founder a-reveal">
+          <span class="avatar founder__avatar" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8.5" r="3.5" />
+              <path d="M4.5 20a7.5 7.5 0 0 1 15 0" />
+            </svg>
+          </span>
+          <div class="founder__body">
+            <h3>{{ 'about.founders.items.' + founder.key + '.name' | translate }}</h3>
+            <p class="founder__role">{{ 'about.founders.items.' + founder.key + '.role' | translate }}</p>
+            <p class="founder__bio text-muted">{{ 'about.founders.items.' + founder.key + '.bio' | translate }}</p>
+            <a class="founder__link a-link" [routerLink]="['/developer', founder.developerId]">
+              {{ 'about.founders.profile' | translate }} <span class="a-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
